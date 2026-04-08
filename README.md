@@ -8,7 +8,7 @@
 
 > **Nota:** El proyecto implementa una **arquitectura de filtrado encadenado** que permite cruzar hasta 7 criterios de búsqueda simultáneos sin recargar la página.
 
-**[🔗 Ver Demo en Vivo](https://tu-usuario.github.io/tu-repo-autos/)**
+**[🔗 Ver Demo en Vivo](https://pabloramirezcasas.github.io/car-filter-js/)**
 
 ![Estado del Proyecto](https://img.shields.io/badge/Estado-Completado-green)
 
