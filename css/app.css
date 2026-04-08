@@ -25,7 +25,7 @@ h1, p {
 form {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 4rem;
+    padding: 4rem 4rem 0rem;
     background: white;
     margin-bottom: 10rem;
     font-family: Arial, Helvetica, sans-serif;
