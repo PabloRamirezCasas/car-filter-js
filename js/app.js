@@ -45,21 +45,28 @@ maximo.addEventListener('change' , e =>{
 })
 puertas.addEventListener('change' , e =>{
     datosBusqueda.puertas = parseInt(e.target.value);
+    filtrarAuto();
 })
 transmision.addEventListener('change' , e =>{
     datosBusqueda.transmision = e.target.value;
+    filtrarAuto();
 })
 color.addEventListener('change' , e =>{
     datosBusqueda.color = e.target.value;
     console.log(datosBusqueda)
+    filtrarAuto();
 })
 
 function filtrarAuto() {
-    const resultado = autos.filter(filtrarMarca).filter(filtrarYear).filter(filtrarMinimo).filter(filtrarMaximo);
-    limpiarHTML();
-    mostrarAutos(resultado);
-    console.log(resultado); 
-    console.log(datosBusqueda);
+    const resultado = autos.filter(filtrarMarca).filter(filtrarYear).filter(filtrarMinimo).filter(filtrarMaximo).filter(filtrarPuertas).filter(filtrarTransmision).filter(filtrarColor);
+    if(resultado.length === 0 ){
+        limpiarHTML();
+        noResultado();
+    }else {
+        limpiarHTML();
+        mostrarAutos(resultado);
+    }
+    
 }
 
 function filtrarMarca (auto) {
@@ -92,6 +99,26 @@ function filtrarMaximo(auto) {
     }
     return auto;
 }
+
+function filtrarPuertas(auto){
+    if(datosBusqueda.puertas){
+        return auto.puertas === datosBusqueda.puertas;
+    }
+    return auto;
+}
+
+function filtrarTransmision(auto){
+    if(datosBusqueda.transmision){
+        return auto.transmision === datosBusqueda.transmision;
+    }
+    return auto;
+}
+function filtrarColor(auto){
+    if(datosBusqueda.color){
+        return auto.color === datosBusqueda.color;
+    }
+    return auto;
+}
 function mostrarAutos(autos) {
   //marca, modelo, year, puertas, transmisión, precio y color (esto mediante ‘Destructuring’)
   autos.forEach((auto) => {
@@ -116,4 +143,10 @@ function llenarSelect () {
 
 function limpiarHTML() {
     resultado.textContent = '';
+}
+function noResultado() {
+    const noResultadoMsj = document.createElement('DIV');
+    noResultadoMsj.classList.add('alerta', 'error');
+    noResultadoMsj.textContent = 'No hay resultados. Intente con otros términos de búsqueda';
+    resultado.appendChild(noResultadoMsj);
 }
